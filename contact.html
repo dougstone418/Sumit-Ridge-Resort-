@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Contact Summit Ridge Resort.">
-  <title>Summit Ridge Resort | Contact</title>
+  <meta name="description" content="Contact Summit Ridge Resort with questions about lodging, lift tickets, lessons, or your upcoming visit.">
+  <title>Summit Ridge Resort | Contact Us</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,10 +30,111 @@
 
   <main id="main-content">
     <section class="intro">
-      <h2>Contact Us</h2>
-      <p>Our contact form is coming soon. This page is a placeholder for the next stage of the project.</p>
-      <p><a href="index.html">Back to Home</a></p>
+      <h2>Plan Your Visit</h2>
+      <p>Have a question about lodging, lift tickets, or lessons? Fill out the form below and someone from our guest services team will reply within one business day. Fields marked with * are required.</p>
     </section>
+
+    <form id="contact-form" class="contact-form" action="#" method="post">
+
+      <fieldset>
+        <legend>Your Information</legend>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="first-name">First Name *</label>
+            <input type="text" id="first-name" name="first_name" required minlength="2" maxlength="40" autocomplete="given-name" pattern="[A-Za-z][A-Za-z' \-]*" title="Letters only, at least 2 characters">
+          </div>
+          <div class="field">
+            <label for="last-name">Last Name *</label>
+            <input type="text" id="last-name" name="last_name" required minlength="2" maxlength="40" autocomplete="family-name" pattern="[A-Za-z][A-Za-z' \-]*" title="Letters only, at least 2 characters">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required maxlength="80" autocomplete="email" placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="555-555-5555" pattern="[0-9]{3}-?[0-9]{3}-?[0-9]{4}" title="10 digit phone number, like 555-555-5555">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="city">City *</label>
+            <input type="text" id="city" name="city" required minlength="2" maxlength="50" autocomplete="address-level2" pattern="[A-Za-z][A-Za-z .'\-]*" title="Letters only">
+          </div>
+          <div class="field">
+            <label for="zip">Zip Code *</label>
+            <input type="text" id="zip" name="zip" required inputmode="numeric" autocomplete="postal-code" placeholder="12345" pattern="[0-9]{5}(-[0-9]{4})?" title="5 digit zip code, like 05401 or 05401-1234">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your Trip</legend>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="arrival">Arrival Date</label>
+            <input type="date" id="arrival" name="arrival" min="2026-12-12" max="2027-04-04">
+          </div>
+          <div class="field">
+            <label for="nights">Number of Nights</label>
+            <input type="number" id="nights" name="nights" min="1" max="14" value="2">
+          </div>
+          <div class="field">
+            <label for="guests">Number of Guests</label>
+            <input type="number" id="guests" name="guests" min="1" max="12" value="2">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="topic">What can we help with? *</label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option value="lodging">Lodging</option>
+            <option value="tickets">Lift tickets and passes</option>
+            <option value="lessons">Ski or snowboard lessons</option>
+            <option value="rentals">Equipment rentals</option>
+            <option value="services">Shuttles and support services</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+
+        <fieldset class="choice-group">
+          <legend>Skill Level</legend>
+          <label><input type="radio" name="skill" value="first-timer"> First timer</label>
+          <label><input type="radio" name="skill" value="beginner"> Beginner</label>
+          <label><input type="radio" name="skill" value="intermediate"> Intermediate</label>
+          <label><input type="radio" name="skill" value="advanced"> Advanced</label>
+        </fieldset>
+
+        <fieldset class="choice-group">
+          <legend>Preferred Contact Method *</legend>
+          <label><input type="radio" name="contact_method" value="email" required checked> Email</label>
+          <label><input type="radio" name="contact_method" value="phone"> Phone</label>
+        </fieldset>
+      </fieldset>
+
+      <div class="field">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" rows="6" required minlength="10" maxlength="1000" placeholder="Tell us about your trip or ask us anything."></textarea>
+      </div>
+
+      <div class="field checkbox-field">
+        <label><input type="checkbox" name="newsletter" value="yes"> Send me snow reports and special offers</label>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit">Send Message</button>
+        <button type="reset" class="button-secondary">Clear Form</button>
+      </div>
+
+      <p id="form-status" class="form-status" role="status"></p>
+    </form>
   </main>
 
   <footer class="site-footer">
@@ -54,5 +155,6 @@
     <p class="copyright">&copy; 2026 Summit Ridge Resort. Created by Doug Stone for ITC 2400.</p>
   </footer>
 
+  <script src="contact.js"></script>
 </body>
 </html>

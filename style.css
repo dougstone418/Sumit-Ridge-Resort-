@@ -15,6 +15,11 @@
   box-sizing: border-box;
 }
 
+/* Keeps focused form fields from hiding under the sticky nav */
+html {
+  scroll-padding-top: 5rem;
+}
+
 body {
   margin: 0;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -324,6 +329,225 @@ h2 {
   font-weight: bold;
 }
 
+/* ---------- Support Services page ---------- */
+.services h2 {
+  text-align: center;
+}
+
+/* Ordered list of major service categories */
+.service-list {
+  list-style: none;
+  counter-reset: service;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.service-list > li {
+  counter-increment: service;
+  position: relative;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--blue);
+  padding: 1.25rem 1.5rem 1.25rem 4.25rem;
+}
+
+.service-list > li::before {
+  content: counter(service);
+  position: absolute;
+  left: 1.25rem;
+  top: 1.2rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-list h3 {
+  margin: 0.2rem 0 0.4rem;
+  color: var(--navy);
+}
+
+.service-list p {
+  margin: 0 0 0.6rem;
+}
+
+/* Unordered lists of hours, styled with a snowflake image */
+.service-list ul {
+  list-style-image: url("images/snowflake.svg");
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.service-list ul li {
+  padding-left: 0.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.help-box {
+  text-align: center;
+  background: var(--ice);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.button,
+.contact-form button {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.6rem;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.button:visited {
+  color: #fff;
+}
+
+.button:hover,
+.button:focus,
+.contact-form button:hover,
+.contact-form button:focus {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* ---------- Contact page ---------- */
+.contact-form {
+  max-width: 780px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+  display: block;
+  width: auto;
+}
+
+.contact-form fieldset {
+  border: 1px solid var(--ice);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem 0.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.contact-form legend {
+  font-weight: bold;
+  color: var(--navy);
+  padding: 0 0.4rem;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.form-row .field {
+  flex: 1 1 180px;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form input[type="date"],
+.contact-form input[type="number"],
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #b9c7d6;
+  border-radius: 8px;
+  font: inherit;
+  background: var(--snow);
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 3px solid #f2b84b;
+  outline-offset: 1px;
+  background: #fff;
+}
+
+/* HTML5 validation feedback, shown only after the visitor
+   has interacted with a field (or tried to submit) */
+.contact-form input:user-invalid,
+.contact-form select:user-invalid,
+.contact-form textarea:user-invalid {
+  border-color: #c0392b;
+  background: #fdf1f0;
+}
+
+.contact-form input:user-valid,
+.contact-form select:user-valid,
+.contact-form textarea:user-valid {
+  border-color: #2e8b57;
+}
+
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.choice-group label,
+.checkbox-field label {
+  font-weight: normal;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.contact-form .button-secondary {
+  background: #fff;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+
+.contact-form .button-secondary:hover,
+.contact-form .button-secondary:focus {
+  background: var(--ice);
+  color: var(--navy);
+}
+
+.form-status {
+  margin: 1rem 0 0;
+  font-weight: bold;
+  color: #2e8b57;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--navy);
@@ -401,8 +625,25 @@ h2 {
 
   .highlights,
   .photo-pair,
-  .footer-grid {
+  .footer-grid,
+  .service-list {
     grid-template-columns: 1fr;
+  }
+
+  .contact-form {
+    padding: 1.25rem 1rem;
+  }
+
+  .form-buttons button {
+    flex: 1 1 100%;
+  }
+
+  html {
+    scroll-padding-top: 0;
+  }
+
+  .main-nav {
+    position: static;
   }
 
   .main-nav ul {
